@@ -184,6 +184,10 @@ export class AudioController {
     return this.youtubeId ? (this.ready ? this.player.getCurrentTime() : 0) : this.element.currentTime;
   }
 
+  getDuration() {
+    return this.youtubeId ? (this.ready ? this.player.getDuration() : 0) : this.element.duration;
+  }
+
   isPlaying() {
     return !this.muted && Boolean(this.src) && (this.youtubeId
       ? this.ready === true && this.player.getPlayerState() === 1

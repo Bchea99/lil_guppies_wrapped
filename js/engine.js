@@ -87,7 +87,8 @@ export class DeckEngine {
   mount(season) {
     const previousId = this.active?.data.id;
     const previousProgress = this.progress;
-    const slides = season.slides.map(data => {
+    const slides = season.slides.map(slide => {
+      const data = { ...slide, durationMs: slide.durationMs ?? season.meta.defaultSlideDurationMs };
       const hooks = Object.hasOwn(SLIDE_REGISTRY, data.type) ? SLIDE_REGISTRY[data.type] : null;
       if (!hooks) throw new Error('Unknown slide type: ' + data.type);
       return { data, hooks, element: hooks.render(data, season.meta, season.stats, this.editable) };
@@ -198,11 +199,11 @@ export class DeckEngine {
     const delta = timestamp - (this.lastTimestamp ?? timestamp);
     this.lastTimestamp = timestamp;
     if (!this.paused && !this.lightboxOpen && this.active) {
-      const { data } = this.active;
-      const duration = data.durationMs || this.season.meta.defaultSlideDurationMs;
-      const progress = data.syncToAudio && this.audio.isPlaying()
-        ? this.audio.getCurrentTime() * 100000 / duration
-        : this.progress + delta * 100 / duration;
+      const { syncToAudio, durationMs } = this.active.data;
+      const canSync = syncToAudio && this.audio.isPlaying() && this.audio.getDuration() * 1000 > durationMs;
+      const progress = canSync
+        ? this.audio.getCurrentTime() * 100000 / durationMs
+        : this.progress + delta * 100 / durationMs;
       if (progress >= 100) this.step(1, true);
       else this.updateProgress(progress);
     }

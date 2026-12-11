@@ -119,7 +119,11 @@ export function mountBuilder({ source, selected, render, engine, notify, audio }
         draft = structuredClone(source);
         render(draft);
         refresh();
-        save();
+        try {
+          localStorage.removeItem(storageKey);
+        } catch {
+          notify('Draft could not be cleared from this browser.');
+        }
         break;
       case 'download': {
         const url = URL.createObjectURL(new Blob([JSON.stringify(draft, null, 2) + '\n'], { type: 'application/json' }));

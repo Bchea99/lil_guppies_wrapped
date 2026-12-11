@@ -153,17 +153,17 @@ export const TEMPLATES = {
 <span class="text-xs font-black uppercase tracking-wider opacity-80">${escapeHtml(hero.label)}</span>
 <span class="text-2xl">${escapeHtml(hero.emoji)}</span>
 </div>
-<div class="font-display text-6xl sm:text-7xl mt-1 tracking-tighter" data-bind="totalFish" id="fishCounter"></div>
+<div class="font-display text-6xl sm:text-7xl mt-1 tracking-tighter" data-bind="${escapeHtml(hero.stat)}" id="fishCounter"></div>
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div class="anim-up delay-2 bg-zinc-900 border border-white/10 rounded-3xl p-4">
 <span class="text-xs font-bold uppercase text-zinc-400">${escapeHtml(cards[0].label)}</span>
-<div class="font-display text-4xl text-[#00E5FF] mt-1" data-bind="totalTrips"></div>
+<div class="font-display text-4xl text-[#00E5FF] mt-1" data-bind="${escapeHtml(cards[0].stat)}"></div>
 <p class="text-[11px] text-zinc-400 mt-1">${escapeHtml(cards[0].sub)}</p>
 </div>
 <div class="anim-up delay-3 bg-zinc-900 border border-white/10 rounded-3xl p-4">
 <span class="text-xs font-bold uppercase text-zinc-400">${escapeHtml(cards[1].label)}</span>
-<div class="font-display text-4xl text-[#FF4F5E] mt-1" data-bind="totalHours"></div>
+<div class="font-display text-4xl text-[#FF4F5E] mt-1" data-bind="${escapeHtml(cards[1].stat)}"></div>
 <p class="text-[11px] text-zinc-400 mt-1">${escapeHtml(cards[1].sub)}</p>
 </div>
 </div>
@@ -394,7 +394,7 @@ export const TEMPLATES = {
 <div class="flex items-start justify-between gap-3">
 <div class="min-w-0 flex-1">
 <span class="text-xs font-black uppercase tracking-wider opacity-75">${escapeHtml(copy.locationLabel)}</span>
-<h3 class="font-display text-3xl mt-1 leading-none font-black" data-bind="location1Name"></h3>
+<h3 class="font-display text-3xl mt-1 leading-none" data-bind="location1Name"></h3>
 <div class="mt-3 inline-block px-3 py-1 rounded-full bg-zinc-950 text-white text-xs font-extrabold">
 <span data-bind="location1Visits"></span> ${escapeHtml(copy.locationSubtitle)}
           </div>
