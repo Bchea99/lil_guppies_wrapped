@@ -201,36 +201,36 @@ export const TEMPLATES = {
 <div class="min-w-0">
 <div class="text-xs font-black uppercase tracking-wider text-[#00E5FF]">${escapeHtml(copy.topLabel)}</div>
 <div class="font-display text-2xl sm:text-3xl text-white truncate" data-bind="species1Name"></div>
-<div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] text-xs font-extrabold">
+<div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] text-xs font-extrabold" data-requires="species1Pct">
 <span data-bind="species1Pct"></span> ${escapeHtml(copy.shareLabel)}
           </div>
 </div>
 </div>
 </div>
-<div class="relative z-10 bg-white/5 border border-white/10 rounded-3xl p-4 space-y-2.5">
+<div class="relative z-10 bg-white/5 border border-white/10 rounded-3xl p-4 space-y-2.5" data-requires-any="species2Name species3Name species4Name species5Name">
 <div class="text-[11px] font-black uppercase tracking-widest text-zinc-400">${escapeHtml(copy.runnerUpLabel)}</div>
-<div class="anim-up delay-2 flex items-center justify-between text-sm font-bold border-b border-white/10 pb-2">
+<div class="anim-up delay-2 flex items-center justify-between text-sm font-bold border-b border-white/10 pb-2" data-requires="species2Name">
 <div class="flex items-center gap-2.5">
 <span class="w-6 h-6 rounded-full bg-white/10 text-xs flex items-center justify-center font-black text-[#00E5FF]">2</span>
 <span data-bind="species2Name"></span>
 </div>
 <span class="text-zinc-400 font-extrabold" data-bind="species2Count"></span>
 </div>
-<div class="anim-up delay-3 flex items-center justify-between text-sm font-bold border-b border-white/10 pb-2">
+<div class="anim-up delay-3 flex items-center justify-between text-sm font-bold border-b border-white/10 pb-2" data-requires="species3Name">
 <div class="flex items-center gap-2.5">
 <span class="w-6 h-6 rounded-full bg-white/10 text-xs flex items-center justify-center font-black text-[#00E5FF]">3</span>
 <span data-bind="species3Name"></span>
 </div>
 <span class="text-zinc-400 font-extrabold" data-bind="species3Count"></span>
 </div>
-<div class="anim-up delay-4 flex items-center justify-between text-sm font-bold border-b border-white/10 pb-2">
+<div class="anim-up delay-4 flex items-center justify-between text-sm font-bold border-b border-white/10 pb-2" data-requires="species4Name">
 <div class="flex items-center gap-2.5">
 <span class="w-6 h-6 rounded-full bg-white/10 text-xs flex items-center justify-center font-black text-[#00E5FF]">4</span>
 <span data-bind="species4Name"></span>
 </div>
 <span class="text-zinc-400 font-extrabold" data-bind="species4Count"></span>
 </div>
-<div class="anim-up delay-5 flex items-center justify-between text-sm font-bold">
+<div class="anim-up delay-5 flex items-center justify-between text-sm font-bold" data-requires="species5Name">
 <div class="flex items-center gap-2.5">
 <span class="w-6 h-6 rounded-full bg-white/10 text-xs flex items-center justify-center font-black text-[#00E5FF]">5</span>
 <span data-bind="species5Name"></span>
@@ -274,10 +274,10 @@ export const TEMPLATES = {
 <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
 <div class="w-4/5 h-full bg-[#1DB954] rounded-full"></div>
 </div>
-<div class="flex justify-between text-[10px] font-bold text-zinc-400 mt-1">
+${copy.timestamp || copy.status ? `<div class="flex justify-between text-[10px] font-bold text-zinc-400 mt-1">
 <span>${escapeHtml(copy.timestamp)}</span>
 <span>${escapeHtml(copy.status)}</span>
-</div>
+</div>` : ''}
 </div>
 <div class="flex items-center justify-center gap-6 mt-2 text-white">
 <span class="text-xs opacity-60">⇄</span>
@@ -290,10 +290,10 @@ export const TEMPLATES = {
 </div>
 </div>
 <div class="relative z-10 space-y-2.5">
-<div class="anim-up delay-3 bg-black/45 border border-white/15 rounded-2xl p-3.5 text-sm font-bold text-white">
+<div class="anim-up delay-3 bg-black/45 border border-white/15 rounded-2xl p-3.5 text-sm font-bold text-white" data-requires="topLureCatches topLureWins">
         ${escapeHtml(copy.resultsLead)} <span class="text-[#F5E614] font-black" data-bind="topLureCatches"></span> ${escapeHtml(copy.resultsMiddle)} <span class="text-[#F5E614] font-black" data-bind="topLureWins"></span> ${escapeHtml(copy.resultsEnd)}
       </div>
-<div class="anim-up delay-4 bg-black/30 rounded-2xl p-3 text-xs text-white/90">
+<div class="anim-up delay-4 bg-black/30 rounded-2xl p-3 text-xs text-white/90" data-requires="honorableLures">
 <span class="font-black uppercase tracking-wider text-rose-200 block mb-1">${escapeHtml(copy.mentionsLabel)}</span>
 <span class="font-semibold" data-bind="honorableLures"></span>
 </div>
@@ -340,8 +340,9 @@ export const TEMPLATES = {
 <span class="text-xl hidden" data-photo-fallback="photoLunker">👑</span>
 </div>
 <div class="font-display text-2xl sm:text-3xl mt-2 leading-none" data-bind="biggestFishStat"></div>
-<p class="text-xs sm:text-sm font-extrabold mt-1.5">
-              ${escapeHtml(copy.caughtBy)} <span class="underline" data-bind="biggestFishAngler"></span> ${escapeHtml(copy.caughtAt)} <span data-bind="biggestFishLocation"></span>
+<p class="text-xs sm:text-sm font-extrabold mt-1.5" data-requires-any="biggestFishAngler biggestFishLocation">
+<span data-requires="biggestFishAngler">${escapeHtml(copy.caughtBy)} <span class="underline" data-bind="biggestFishAngler"></span></span>
+<span data-requires="biggestFishLocation">${escapeHtml(copy.caughtAt)} <span data-bind="biggestFishLocation"></span></span>
 </p>
 </div>
 <div class="photo-trigger w-20 h-20 rounded-2xl border-2 border-black/30 bg-zinc-950 shrink-0 shadow-lg" data-photo-slot="photoLunker" data-photo-sub-bind="biggestFishAngler" data-photo-title-bind="biggestFishStat">
@@ -358,18 +359,18 @@ export const TEMPLATES = {
 </div>
 <span class="photo-zoom-badge">${escapeHtml(copy.expandLabel)}</span>
 </div>
-<div class="anim-up delay-2 bg-zinc-900 border border-white/10 rounded-3xl p-4">
+<div class="anim-up delay-2 bg-zinc-900 border border-white/10 rounded-3xl p-4" data-requires-any="mostCatchStat mostCatchAngler">
 <div class="text-[11px] font-black uppercase tracking-widest text-[#F5E614]">
           ${escapeHtml(copy.sessionLabel)}
         </div>
 <div class="font-display text-2xl text-white mt-1" data-bind="mostCatchStat"></div>
-<p class="text-xs text-zinc-400 font-bold mt-0.5">
+<p class="text-xs text-zinc-400 font-bold mt-0.5" data-requires="mostCatchAngler">
           ${escapeHtml(copy.hauledIn)} <span class="text-white" data-bind="mostCatchAngler"></span>
 </p>
 </div>
 </div>
 <div class="relative z-10 text-center">
-<span class="text-[11px] text-zinc-500 font-bold uppercase tracking-widest">${escapeHtml(copy.footer)}</span>
+<span class="text-[11px] text-zinc-500 font-bold uppercase tracking-widest" data-requires="biggestFishStat">${escapeHtml(copy.footer)}</span>
 </div>
 </section>`,
 
@@ -395,7 +396,7 @@ export const TEMPLATES = {
 <div class="min-w-0 flex-1">
 <span class="text-xs font-black uppercase tracking-wider opacity-75">${escapeHtml(copy.locationLabel)}</span>
 <h3 class="font-display text-3xl mt-1 leading-none" data-bind="location1Name"></h3>
-<div class="mt-3 inline-block px-3 py-1 rounded-full bg-zinc-950 text-white text-xs font-extrabold">
+<div class="mt-3 inline-block px-3 py-1 rounded-full bg-zinc-950 text-white text-xs font-extrabold" data-requires="location1Visits">
 <span data-bind="location1Visits"></span> ${escapeHtml(copy.locationSubtitle)}
           </div>
 </div>
@@ -491,12 +492,12 @@ export const TEMPLATES = {
 </div>
 </div>
 <div class="grid grid-cols-2 gap-2 text-left">
-<div class="bg-zinc-950 text-white rounded-2xl p-3">
+<div class="bg-zinc-950 text-white rounded-2xl p-3" data-requires-any="species1Name species2Name species3Name">
 <div class="text-[10px] font-black uppercase text-[#F5E614]">${escapeHtml(copy.speciesLabel)}</div>
 <ol class="text-xs font-extrabold mt-1 space-y-0.5">
-<li>1. <span data-bind="species1Name"></span></li>
-<li class="text-zinc-300">2. <span data-bind="species2Name"></span></li>
-<li class="text-zinc-400">3. <span data-bind="species3Name"></span></li>
+<li data-requires="species1Name">1. <span data-bind="species1Name"></span></li>
+<li class="text-zinc-300" data-requires="species2Name">2. <span data-bind="species2Name"></span></li>
+<li class="text-zinc-400" data-requires="species3Name">3. <span data-bind="species3Name"></span></li>
 </ol>
 </div>
 <div class="bg-zinc-950 text-white rounded-2xl p-3 flex flex-col justify-between">
@@ -504,20 +505,20 @@ export const TEMPLATES = {
 <div class="text-[10px] font-black uppercase text-[#00E5FF]">${escapeHtml(copy.fishLabel)}</div>
 <div class="font-display text-3xl text-white mt-0.5" data-bind="totalFish"></div>
 </div>
-<div class="text-[10px] font-bold text-zinc-400">
+<div class="text-[10px] font-bold text-zinc-400" data-requires="totalTrips">
             ${escapeHtml(copy.fishLead)} <span data-bind="totalTrips"></span> ${escapeHtml(copy.fishEnd)}
           </div>
 </div>
-<div class="bg-zinc-950 text-white rounded-2xl p-3">
+<div class="bg-zinc-950 text-white rounded-2xl p-3" data-requires="topLureName">
 <div class="text-[10px] font-black uppercase text-[#FF4F5E]">${escapeHtml(copy.lureLabel)}</div>
 <div class="text-xs font-extrabold mt-1 leading-snug" data-bind="topLureName"></div>
 </div>
-<div class="bg-zinc-950 text-white rounded-2xl p-3">
+<div class="bg-zinc-950 text-white rounded-2xl p-3" data-requires="biggestFishStat">
 <div class="text-[10px] font-black uppercase text-[#FF8500]">${escapeHtml(copy.catchLabel)}</div>
 <div class="text-xs font-extrabold mt-1 leading-snug" data-bind="biggestFishStat"></div>
 </div>
 </div>
-<div class="mt-2 bg-zinc-950 text-white rounded-2xl p-3 flex items-center justify-between">
+<div class="mt-2 bg-zinc-950 text-white rounded-2xl p-3 flex items-center justify-between" data-requires="anglerOfYear">
 <div>
 <div class="text-[10px] font-black uppercase tracking-wider text-[#1DB954]">${escapeHtml(copy.anglerLabel)}</div>
 <div class="font-display text-lg text-white" data-bind="anglerOfYear"></div>
@@ -569,17 +570,17 @@ export const TEMPLATES = {
       </h2>
 </div>
 <div class="anim-pop relative z-10 bg-zinc-950/90 backdrop-blur-xl border border-white/15 rounded-3xl p-5 shadow-2xl my-auto">
-<div class="text-xs font-black uppercase tracking-widest text-[#F5E614]">
+<div class="text-xs font-black uppercase tracking-widest text-[#F5E614]" data-requires-any="openingTripDate openingTripLocation">
         ${escapeHtml(copy.firstCast)} <span data-bind="nextYear"></span>
 </div>
 <div class="font-display text-2xl text-white mt-1.5" data-bind="openingTripDate"></div>
-<p class="text-sm text-zinc-300 font-bold mt-1 flex items-center gap-1.5">
+<p class="text-sm text-zinc-300 font-bold mt-1 flex items-center gap-1.5" data-requires="openingTripLocation">
 <span>📍</span>
 <span data-bind="openingTripLocation"></span>
 </p>
 <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
 <span class="italic font-syne text-xl text-[#1DB954]">${escapeHtml(copy.goodbye)}</span>
-<span class="text-xs text-zinc-400 font-semibold">${escapeHtml(copy.footer)}</span>
+<span class="text-xs text-zinc-400 font-semibold" data-requires-any="openingTripDate openingTripLocation">${escapeHtml(copy.footer)}</span>
 </div>
 </div>
 <div class="relative z-10 flex gap-2.5 interactive-el">

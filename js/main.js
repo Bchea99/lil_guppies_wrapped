@@ -17,16 +17,27 @@ function notify(message) {
 }
 
 async function copySummary({ meta, stats }) {
+  const value = key => String(stats[key] ?? '').trim();
+  const detail = (label, name, extra) => name && label + name + (extra ? ' (' + extra + ')' : '');
+  const effort = [
+    value('totalTrips') && value('totalTrips') + ' trips',
+    value('totalHours') && value('totalHours') + ' hrs',
+  ].filter(Boolean).join(' / ');
+  const species = [1, 2, 3].flatMap(rank => {
+    const name = value('species' + rank + 'Name');
+    return name ? [rank + '. ' + name] : [];
+  }).join(' | ');
+  const firstCast = [value('openingTripDate'), value('openingTripLocation')].filter(Boolean).join(' @ ');
   const text = [
     '🎣 ' + meta.clubName.toUpperCase() + ' — ' + meta.year + ' WRAPPED',
-    '🐟 Total Fish: ' + stats.totalFish + ' (' + stats.totalTrips + ' trips / ' + stats.totalHours + ' hrs)',
-    '🥇 Top Species: 1. ' + stats.species1Name + ' | 2. ' + stats.species2Name + ' | 3. ' + stats.species3Name,
-    '🪝 MVP Lure: ' + stats.topLureName + ' (' + stats.topLureCatches + ' catches)',
-    '🏆 Biggest Catch: ' + stats.biggestFishStat + ' (' + stats.biggestFishAngler + ')',
-    '📍 #1 Home Water: ' + stats.location1Name,
-    '⭐ Angler of the Year: ' + stats.anglerOfYear,
-    '📅 First Cast of ' + meta.nextYear + ': ' + stats.openingTripDate + ' @ ' + stats.openingTripLocation,
-  ].join('\n');
+    detail('🐟 Total Fish: ', value('totalFish'), effort),
+    species && '🥇 Top Species: ' + species,
+    detail('🪝 MVP Lure: ', value('topLureName'), value('topLureCatches') && value('topLureCatches') + ' catches'),
+    detail('🏆 Biggest Catch: ', value('biggestFishStat'), value('biggestFishAngler')),
+    detail('📍 #1 Home Water: ', value('location1Name')),
+    detail('⭐ Angler of the Year: ', value('anglerOfYear')),
+    firstCast && '📅 First Cast of ' + meta.nextYear + ': ' + firstCast,
+  ].filter(Boolean).join('\n');
   try {
     await navigator.clipboard.writeText(text);
     notify('Wrapped summary copied for your club chat!');

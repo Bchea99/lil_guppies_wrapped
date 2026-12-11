@@ -4,6 +4,10 @@ const ACT_STARTS = [0, 33, 67, 100];
 const openings = new WeakMap();
 const counters = new WeakMap();
 
+function hasValue(value) {
+  return String(value ?? '').trim() !== '';
+}
+
 function formatTime(seconds) {
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }
@@ -84,8 +88,9 @@ function assignPhotos(element, data, season, fields) {
       image.src = src;
       trigger.dataset.photoSrc = src;
       trigger.dataset.photoTitle = fields[trigger.dataset.photoTitleBind] || 'Club Catch Highlight';
-      trigger.dataset.photoCaption = trigger.dataset.photoSubBind
-        ? 'Caught by ' + fields[trigger.dataset.photoSubBind]
+      const angler = fields[trigger.dataset.photoSubBind];
+      trigger.dataset.photoCaption = hasValue(angler)
+        ? 'Caught by ' + angler
         : photo.caption?.replaceAll('{year}', season.meta.year) || season.meta.clubName + ' • ' + season.meta.year + ' Wrapped';
       trigger.setAttribute('role', 'button');
       trigger.setAttribute('aria-label', 'Expand photo: ' + trigger.dataset.photoTitle);
@@ -117,6 +122,13 @@ export const SLIDE_REGISTRY = Object.fromEntries(Object.entries(TEMPLATES).map((
       const fields = { ...stats, ...meta };
       for (const bound of element.querySelectorAll('[data-bind]')) {
         bound.textContent = fields[bound.dataset.bind] ?? '';
+        if (!hasValue(bound.textContent)) bound.classList.add('hidden');
+      }
+      for (const conditional of element.querySelectorAll('[data-requires], [data-requires-any]')) {
+        const { requires, requiresAny } = conditional.dataset;
+        const present = key => hasValue(fields[key]);
+        const show = requires ? requires.split(' ').every(present) : requiresAny.split(' ').some(present);
+        if (!show) conditional.classList.add('hidden');
       }
       assignPhotos(element, data, { meta }, fields);
       if (!editable) element.querySelector('#outroCustomizeBtn')?.remove();
