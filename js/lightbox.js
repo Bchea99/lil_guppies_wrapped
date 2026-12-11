@@ -6,16 +6,15 @@ export class Lightbox {
     const subtitle = document.getElementById('lightboxSub');
     const closeButton = document.getElementById('closeLightboxBtn');
     let trigger;
-    let wasPaused;
 
     const close = () => {
       if (!trigger) return;
       dialog.classList.add('hidden');
       dialog.classList.remove('flex');
       image.removeAttribute('src');
+      engine.setLightboxOpen(false);
       trigger.focus();
       trigger = undefined;
-      if (!wasPaused) engine.setPaused(false);
     };
 
     const activate = event => {
@@ -24,8 +23,7 @@ export class Lightbox {
       event.preventDefault();
       event.stopPropagation();
       trigger = photo;
-      wasPaused = engine.paused;
-      engine.setPaused(true);
+      engine.setLightboxOpen(true);
       image.src = photo.dataset.photoSrc;
       image.alt = title.textContent = photo.dataset.photoTitle;
       subtitle.textContent = photo.dataset.photoCaption;
@@ -42,9 +40,9 @@ export class Lightbox {
     dialog.addEventListener('click', event => {
       if (event.target === dialog) close();
     });
-    dialog.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        event.stopPropagation();
+    document.addEventListener('keydown', event => {
+      if (trigger && (event.key === 'Escape' || event.key === ' ')) {
+        event.preventDefault();
         close();
       }
     });

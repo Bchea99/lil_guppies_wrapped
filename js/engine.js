@@ -8,6 +8,7 @@ export class DeckEngine {
   constructor({ wrapper, audio, editable, onPlaybackChange, onCopy }) {
     Object.assign(this, { wrapper, audio, editable, onPlaybackChange, onCopy });
     this.paused = true;
+    this.lightboxOpen = false;
     this.started = false;
     this.progress = 0;
 
@@ -72,7 +73,7 @@ export class DeckEngine {
     });
 
     document.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.target.closest('input, textarea, select, [role="dialog"]')) return;
+      if (this.lightboxOpen || event.defaultPrevented || event.target.closest('input, textarea, select, [role="dialog"]')) return;
       if (event.key === ' ' && event.target.closest('button, [role="button"]')) return;
       if (!['ArrowLeft', 'ArrowRight', ' '].includes(event.key)) return;
       event.preventDefault();
@@ -136,6 +137,11 @@ export class DeckEngine {
     this.onPlaybackChange();
   }
 
+  setLightboxOpen(open) {
+    this.lightboxOpen = open;
+    document.getElementById('storyFrame').inert = open;
+  }
+
   goToSlide(index, { natural = false, seek = true } = {}) {
     const previous = this.active;
     const next = this.slides[index];
@@ -191,7 +197,7 @@ export class DeckEngine {
   tick = timestamp => {
     const delta = timestamp - (this.lastTimestamp ?? timestamp);
     this.lastTimestamp = timestamp;
-    if (!this.paused && this.active) {
+    if (!this.paused && !this.lightboxOpen && this.active) {
       const { data } = this.active;
       const duration = data.durationMs || this.season.meta.defaultSlideDurationMs;
       const progress = data.syncToAudio && this.audio.isPlaying()
