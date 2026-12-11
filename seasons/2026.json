@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "clubName": "Lil Guppies",
+    "year": "2026",
+    "nextYear": "2027",
+    "defaultSlideDurationMs": 15000
+  },
+  "soundtrack": {
+    "src": "./assets/2026/soundtrack.mp3",
+    "volume": 45
+  },
+  "stats": {
+    "totalFish": "156",
+    "totalTrips": "28",
+    "totalHours": "83",
+    "species1Name": "",
+    "species1Pct": "",
+    "species2Name": "",
+    "species2Count": "",
+    "species3Name": "",
+    "species3Count": "",
+    "species4Name": "",
+    "species4Count": "",
+    "species5Name": "",
+    "species5Count": "",
+    "topLureName": "",
+    "topLureCatches": "",
+    "topLureWins": "",
+    "honorableLures": "",
+    "biggestFishStat": "",
+    "biggestFishAngler": "",
+    "biggestFishLocation": "",
+    "mostCatchStat": "",
+    "mostCatchAngler": "",
+    "location1Name": "",
+    "location1Visits": "",
+    "location2Name": "",
+    "location2Visits": "",
+    "location3Name": "",
+    "location3Visits": "",
+    "furthestLocation": "",
+    "furthestMiles": "",
+    "supDawn": "",
+    "supDonor": "",
+    "supWeather": "",
+    "supNet": "",
+    "supRookie": "",
+    "anglerOfYear": "",
+    "openingTripDate": "",
+    "openingTripLocation": "",
+    "photoExtra1Caption": "",
+    "photoExtra2Caption": "",
+    "photoExtra3Caption": ""
+  },
+  "slides": [
+    {
+      "id": "opening",
+      "type": "opening-acts",
+      "theme": "#38BDF8",
+      "background": "linear-gradient(160deg, rgb(186, 230, 253) 0%, rgb(125, 211, 252) 42%, rgb(56, 189, 248) 82%, rgb(2, 132, 199) 100%)",
+      "durationMs": 35000,
+      "syncToAudio": true,
+      "acts": [
+        {
+          "bg": "linear-gradient(160deg, #bae6fd 0%, #7dd3fc 42%, #38bdf8 82%, #0284c7 100%)",
+          "headline": "In July we saw some fish jumping in the creek.",
+          "setup": "We decided to give fishing a shot...",
+          "beginPrompt": "Tap below to start the recap →",
+          "beginButton": "Tap to Begin"
+        },
+        {
+          "bg": "linear-gradient(160deg, #7dd3fc 0%, #38bdf8 45%, #0284c7 85%, #0369a1 100%)",
+          "headline": "There was a learning curve at first",
+          "quote": "One of us is going to have to go in the water and get it...",
+          "setup": "Then one day something clicked."
+        },
+        {
+          "bg": "linear-gradient(160deg, #38bdf8 0%, #0284c7 48%, #0369a1 85%, #0c4a6e 100%)",
+          "headline": "Are you ready for the",
+          "headlineEnd": "recap?",
+          "skipPrompt": "Hold tight — or tap to skip ahead →"
+        }
+      ]
+    },
+    {
+      "id": "title-drop",
+      "type": "title-drop",
+      "theme": "#F5E614",
+      "background": "radial-gradient(circle at 80% 18%, rgba(245, 230, 20, 0.28), transparent 48%), linear-gradient(155deg, #072038 0%, #0b3954 55%, #09090b 100%)",
+      "seekAudioOnJump": 35,
+      "transitionOut": "underwater-dive",
+      "tagline": "LETS DO THIS",
+      "copy": {
+        "badge": "Official Year in Review",
+        "title": "WRAPPED",
+        "expandLabel": "🔍 Tap to expand",
+        "prompt": "Ready to dive beneath the surface?",
+        "hint": "Tap anywhere to see the numbers →"
+      },
+      "photos": {
+        "photoClub": {
+          "src": "./assets/2026/club.jpg",
+          "caption": "{year} Season Squad"
+        }
+      }
+    },
+    {
+      "id": "totals",
+      "type": "big-totals",
+      "theme": "#F5E614",
+      "background": "#121212",
+      "hero": {
+        "stat": "totalFish",
+        "label": "Total Fish Landed",
+        "emoji": "🐟"
+      },
+      "cards": [
+        {
+          "stat": "totalTrips",
+          "label": "Trips",
+          "sub": "Fishing sessions"
+        },
+        {
+          "stat": "totalHours",
+          "label": "Fishing Time",
+          "sub": "Hours waiting around"
+        }
+      ],
+      "comparison": "55.3 Trivia Sessions",
+      "copy": {
+        "badge": "Club Scale",
+        "headline": "This year, our club showed up.",
+        "comparisonLead": "That’s equivalent to",
+        "footer": "Not a single skunked boat (almost)"
+      }
+    },
+    {
+      "id": "top-species",
+      "type": "top-species",
+      "theme": "#00E5FF",
+      "background": "linear-gradient(165deg, #003545 0%, #121212 58%, #09090b 100%)",
+      "copy": {
+        "badge": "Your #1 Target",
+        "headline": "One species dominated our nets in",
+        "topLabel": "#1 Most Caught",
+        "shareLabel": "of all club catches",
+        "runnerUpLabel": "The Runner-Ups"
+      },
+      "photos": {
+        "photoSpecies": {
+          "src": "",
+          "caption": "#1 Most Caught Club Species"
+        }
+      }
+    },
+    {
+      "id": "mvp-lure",
+      "type": "mvp-lure",
+      "theme": "#FF4F5E",
+      "background": "linear-gradient(155deg, #FF4F5E 0%, #991b1b 52%, #121212 100%)",
+      "copy": {
+        "badge": "Heavy Rotation",
+        "headline": "When the bite got tough, you tied on one classic.",
+        "trackBadge": "MVP Bait • On Repeat",
+        "hallOfFame": "Tackle Box Hall of Fame",
+        "timestamp": "",
+        "status": "",
+        "resultsLead": "Responsible for",
+        "resultsMiddle": "documented catches and",
+        "resultsEnd": "tournament wins.",
+        "mentionsLabel": "Honorable Mentions"
+      },
+      "photos": {
+        "photoLure": {
+          "src": "",
+          "caption": "MVP Bait • Tackle Box Hall of Fame"
+        }
+      }
+    },
+    {
+      "id": "trophy-teaser",
+      "type": "trophy-teaser",
+      "theme": "#FF8500",
+      "background": "linear-gradient(160deg, #FF8500 0%, #9a4a00 55%, #121212 100%)",
+      "copy": {
+        "badge": "Now Weighing In",
+        "headlineStart": "Heavy-",
+        "headlineEnd": "Weight",
+        "label": "Division",
+        "lead": "It wasn't just bait fish. We caught",
+        "emphasis": "MONSTERS",
+        "hint": "Records • PBs • Trophy Catches →"
+      }
+    },
+    {
+      "id": "records",
+      "type": "records",
+      "theme": "#FF8500",
+      "background": "#121212",
+      "copy": {
+        "badge": "🏆 Records & Personal Bests",
+        "trophyLabel": "🏆 Biggest Fish of the Year",
+        "caughtBy": "Caught by",
+        "caughtAt": "at",
+        "verifiedPhoto": "📸 Photo Verified Catch",
+        "expandLabel": "🔍 Tap to expand",
+        "sessionLabel": "🔥 Most Caught in a Single Day",
+        "hauledIn": "Hauled in by",
+        "footer": "Certified Scale & Photo Verified"
+      },
+      "photos": {
+        "photoLunker": {
+          "src": ""
+        }
+      }
+    },
+    {
+      "id": "home-water",
+      "type": "home-water",
+      "theme": "#1DB954",
+      "background": "#0c1914",
+      "copy": {
+        "badge": "GPS Coordinates",
+        "headline": "You spent most of your weekends in one place.",
+        "locationLabel": "#1 Home Water",
+        "locationSubtitle": "club outings logged here",
+        "footer": "Pinned & Saved in the Tackle Log"
+      },
+      "photos": {
+        "photoLocation": {
+          "src": "",
+          "caption": "#1 Club Home Water"
+        }
+      }
+    },
+    {
+      "id": "archetypes",
+      "type": "archetypes",
+      "theme": "#9D4EDD",
+      "background": "linear-gradient(160deg, #3c096c 0%, #121212 65%)",
+      "copy": {
+        "badge": "Angler Archetypes",
+        "headline": "Every angler brings a different energy to the boat.",
+        "dawnLabel": "The Dawn Patroller",
+        "dawnSubtitle": "Most 5:00 AM boat launches",
+        "donorLabel": "The Tackle Box Donor",
+        "donorSubtitle": "Most lures lost to trees & rocks",
+        "weatherLabel": "Weather-Proof Warrior",
+        "weatherSubtitle": "Fished through the worst squall",
+        "netLabel": "The Net MVP",
+        "netSubtitle": "Most clutch tournament assists",
+        "rookieLabel": "Rookie of the Year",
+        "rookieSubtitle": "Breakout debut season"
+      }
+    },
+    {
+      "id": "receipt",
+      "type": "receipt",
+      "theme": "#1DB954",
+      "background": "#121212",
+      "copy": {
+        "badge": "Shareable Receipt",
+        "status": "Screenshot Ready",
+        "title": "WRAPPED",
+        "speciesLabel": "Top Species",
+        "fishLabel": "Total Fish",
+        "fishLead": "Across",
+        "fishEnd": "trips",
+        "lureLabel": "MVP Lure",
+        "catchLabel": "Biggest Catch",
+        "anglerLabel": "Angler of the Year",
+        "reelLabel": "Season Snapshot Reel (Tap to Pop Up)",
+        "copyLabel": "Copy Summary for Group Chat"
+      },
+      "photos": {
+        "photoSummary": {
+          "src": "",
+          "caption": "{year} Season Highlight"
+        },
+        "photoExtra1": {
+          "src": "",
+          "caption": "Season Memory #1"
+        },
+        "photoExtra2": {
+          "src": "",
+          "caption": "Season Memory #2"
+        },
+        "photoExtra3": {
+          "src": "",
+          "caption": "Season Memory #3"
+        }
+      }
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "theme": "#F5E614",
+      "background": "linear-gradient(180deg, #1a103c 0%, #7c2d12 52%, #f59e0b 100%)",
+      "copy": {
+        "badge": "Until Next Season",
+        "headline": "Thanks for a legendary",
+        "firstCast": "First Cast of",
+        "goodbye": "Tight lines.",
+        "footer": "See you at the ramp",
+        "replayLabel": "Replay Wrapped",
+        "editLabel": "Edit Stats"
+      }
+    }
+  ]
+}
