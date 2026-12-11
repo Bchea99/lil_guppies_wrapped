@@ -394,7 +394,7 @@ export const TEMPLATES = {
 <div class="flex items-start justify-between gap-3">
 <div class="min-w-0 flex-1">
 <span class="text-xs font-black uppercase tracking-wider opacity-75">${escapeHtml(copy.locationLabel)}</span>
-<h3 class="font-display text-3xl mt-1 leading-none" data-bind="location1Name"></h3>
+<h3 class="font-display text-3xl mt-1 leading-none font-black" data-bind="location1Name"></h3>
 <div class="mt-3 inline-block px-3 py-1 rounded-full bg-zinc-950 text-white text-xs font-extrabold">
 <span data-bind="location1Visits"></span> ${escapeHtml(copy.locationSubtitle)}
           </div>
