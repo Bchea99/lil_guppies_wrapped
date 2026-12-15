@@ -1,5 +1,5 @@
 import { AudioController } from './audio.js';
-import { DeckEngine } from './engine.js';
+import { DeckEngine } from './engine.js?v=intro-boundary-2';
 import { Lightbox } from './lightbox.js';
 
 const byId = id => document.getElementById(id);
@@ -58,7 +58,11 @@ function refreshPlaybackUI() {
   const controls = byId('musicControlGroup');
   controls.classList.toggle('hidden', !audio.src);
   controls.classList.toggle('flex', Boolean(audio.src));
-  byId('musicIcon').textContent = audio.muted ? '🔇' : '🎵';
+  byId('musicSoundWaves').classList.toggle('hidden', audio.muted);
+  byId('musicMuteCross').classList.toggle('hidden', !audio.muted);
+  const musicLabel = audio.muted ? 'Unmute background music' : 'Mute background music';
+  byId('musicBtn').setAttribute('aria-label', musicLabel);
+  byId('musicBtn').title = musicLabel;
   byId('volumeSlider').value = audio.volume;
   for (const banner of document.querySelectorAll('#unmuteBannerBtn')) {
     banner.classList.toggle('hidden', !!engine?.started && (!audio.src || playing || audio.muted));

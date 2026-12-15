@@ -1,5 +1,5 @@
-import { SLIDE_REGISTRY } from './slide-registry.js';
-import { TRANSITIONS } from './transitions.js';
+import { SLIDE_REGISTRY } from './slide-registry.js?v=intro-fade-3';
+import { TRANSITIONS } from './transitions.js?v=intro-boundary-2';
 
 const PLAY_ICON = '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 const PAUSE_ICON = '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
@@ -163,8 +163,11 @@ export class DeckEngine {
     const theme = next.data.theme || '#1DB954';
     const backdrop = document.getElementById('ambientBackdrop');
     backdrop.style.setProperty('--slide-theme', theme);
-    if (previous && previous !== next && Object.hasOwn(TRANSITIONS, previous.data.transitionOut)) {
-      TRANSITIONS[previous.data.transitionOut](previous.element, next.element, document.getElementById('diveTransitionOverlay'));
+    const transitionOut = previous?.data.transitionOut ?? 'underwater-dive';
+    if (previous && previous !== next && Object.hasOwn(TRANSITIONS, transitionOut)) {
+      const types = [previous.data.type, next.data.type];
+      const showFish = !(types.includes('opening-acts') && types.includes('title-drop'));
+      TRANSITIONS[transitionOut](previous.element, next.element, document.getElementById('diveTransitionOverlay'), { showFish, showBubbles: showFish });
     }
     this.tracks.forEach((track, i) => track.setAttribute('aria-current', i === index ? 'step' : 'false'));
     next.hooks.onEnter?.(next.element, next.data, this.season);

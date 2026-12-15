@@ -164,6 +164,22 @@ button[hidden] {
   transform: translateY(-20px) scale(0.98);
 }
 
+.opening-stage.opening-intro {
+  justify-content: center;
+  gap: clamp(1rem, 4vh, 2rem);
+  padding-top: clamp(1.5rem, 6vh, 3rem);
+}
+.opening-intro-copy {
+  display: grid;
+  align-items: center;
+  min-height: clamp(9rem, 24vh, 13rem);
+  text-align: center;
+}
+.opening-intro-line {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
 /* Staggered child animations when slide becomes active */
 .slide .anim-up {
   opacity: 0;
@@ -298,8 +314,46 @@ button[hidden] {
 }
 @keyframes diveTintFade {
   0% { opacity: 0; }
-  22% { opacity: 1; }
+  22%, 65% { opacity: 1; }
   100% { opacity: 0; }
+}
+
+.dive-school {
+  position: absolute;
+  inset: 0;
+}
+.dive-school.reverse {
+  transform: scaleX(-1);
+}
+.dive-fish {
+  position: absolute;
+  top: 50%;
+  left: -70%;
+  width: 52%;
+  filter: drop-shadow(0 10px 12px rgba(8, 51, 68, 0.4));
+  animation: fishSwimAcross 0.85s ease-in-out both;
+}
+.dive-fish svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dive-fish-fin {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: fishFinFlutter 0.22s ease-in-out infinite alternate;
+}
+@keyframes fishSwimAcross {
+  0% { left: -70%; transform: translateY(-35%) rotate(-6deg); }
+  50% { left: 20%; transform: translateY(-50%) rotate(3deg); }
+  100% { left: 110%; transform: translateY(-65%) rotate(-3deg); }
+}
+@keyframes fishFinFlutter {
+  from { transform: rotate(-8deg) scaleY(0.85); }
+  to { transform: rotate(8deg) scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dive-fish { display: none; }
 }
 
 .dive-bubble {

@@ -12,10 +12,10 @@ export const TEMPLATES = {
 <path d="M0 32 Q 55 20, 110 32 T 220 32" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"></path>
 <path d="M0 108 Q 55 96, 110 108 T 220 108" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"></path>
 <g fill="#ffffff" fill-opacity="0.22" transform="translate(26, 44) scale(0.55)">
-<path d="M92 32C78 14 52 8 28 18L4 6L12 32L4 58L28 46C52 56 78 50 92 32ZM104 32L120 20V44L104 32Z"></path>
+<path d="M92 32C78 14 52 8 28 18L4 6L12 32L4 58L28 46C52 56 78 50 92 32Z"></path>
 </g>
 <g fill="#ffffff" fill-opacity="0.2" transform="translate(185, 86) scale(-0.48, 0.48)">
-<path d="M92 32C78 14 52 8 28 18L4 6L12 32L4 58L28 46C52 56 78 50 92 32ZM104 32L120 20V44L104 32Z"></path>
+<path d="M92 32C78 14 52 8 28 18L4 6L12 32L4 58L28 46C52 56 78 50 92 32Z"></path>
 </g>
 <circle cx="152" cy="54" fill="none" r="3.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"></circle>
 <circle cx="160" cy="44" fill="none" r="2.2" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"></circle>
@@ -25,18 +25,16 @@ export const TEMPLATES = {
 <rect fill="url(#coastalFishPattern)" height="100%" width="100%"></rect>
 </svg>
 <div class="relative z-10 flex-1 w-full my-auto">
-<div class="opening-stage justify-between py-2" data-act="0">
-<div>
-<h2 class="anim-up delay-1 font-display text-4xl sm:text-5xl text-zinc-950 tracking-tight" style="font-weight: 500; text-align: center; line-height: 1.15;">
-            ${escapeHtml(acts[0].headline)}
-          </h2>
-<div class="flex flex-col items-center gap-3" style="margin-top: 2rem; text-align: center;">
-<p class="text-2xl font-extrabold text-zinc-900 leading-snug">
-              ${escapeHtml(acts[0].setup)}
-            </p>
-<div class="anim-pop inline-flex items-center justify-center rounded-2xl bg-zinc-950/85 backdrop-blur-md border border-white/20 px-3 py-2 shadow-xl" id="slide1TacomaBadge">
-<img alt="" class="w-20 h-11 pixelated animate-tacoma-bounce" height="48" src="./assets/sprites/tacoma-crew.svg" width="84"/>
+<div class="opening-stage opening-intro" data-act="0">
+<div class="opening-intro-copy">
+<h2 class="opening-intro-line font-display text-4xl sm:text-5xl text-zinc-950 tracking-tight" data-intro-headline style="font-weight: 500; line-height: 1.15;">
+${escapeHtml(acts[0].headline)}
+</h2>
+<p class="opening-intro-line text-2xl font-extrabold text-zinc-900 leading-snug" data-intro-setup aria-hidden="true" style="opacity: 0;">
+${escapeHtml(acts[0].setup)}
+</p>
 </div>
+<div class="flex flex-col items-center gap-3 w-full" style="text-align: center;">
 <div class="w-full bg-zinc-950/15 backdrop-blur-sm border border-zinc-950/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
 <span class="text-xs font-bold text-zinc-900">${escapeHtml(acts[0].beginPrompt)}</span>
 </div>
@@ -46,32 +44,35 @@ export const TEMPLATES = {
 </button>
 </div>
 </div>
+<div class="opening-stage opening-intro" data-act="1">
+<div class="opening-intro-copy">
+<p class="opening-intro-line font-display text-4xl sm:text-5xl text-zinc-950 tracking-tight leading-[0.95]" data-learning-headline style="font-weight: 500;">
+${escapeHtml(acts[1].headline)}
+</p>
+<blockquote class="opening-intro-line font-syne italic text-4xl sm:text-5xl text-zinc-950 leading-[1.08] tracking-tight drop-shadow-sm" data-learning-quote aria-hidden="true" style="opacity: 0;">
+“<span>${escapeHtml(acts[1].quote)}</span>”
+</blockquote>
 </div>
-<div class="opening-stage justify-center space-y-5" data-act="1">
-<p class="font-display text-4xl sm:text-5xl text-zinc-950 tracking-tight leading-[0.95]" style="font-weight: 500;">
-          ${escapeHtml(acts[1].headline)}
-        </p>
-<blockquote class="font-syne italic text-4xl sm:text-5xl text-zinc-950 leading-[1.08] tracking-tight drop-shadow-sm">
-          “<span>${escapeHtml(acts[1].quote)}</span>”
-        </blockquote>
 <div class="bg-zinc-950/80 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-white">
 <p class="text-sm text-zinc-200 font-semibold mt-1">
-            ${escapeHtml(acts[1].setup)}
-          </p>
+${escapeHtml(acts[1].setup)}
+</p>
 </div>
 </div>
-<div class="opening-stage justify-center space-y-5" data-act="2">
-<h2 class="font-display text-4xl sm:text-5xl text-zinc-950 uppercase leading-[0.95]">
-          ${escapeHtml(acts[2].headline)} <span data-bind="year"></span> ${escapeHtml(acts[2].headlineEnd)}
-        </h2>
-<div class="bg-zinc-950/90 backdrop-blur-md border border-white/20 rounded-3xl p-4 shadow-2xl space-y-2">
+<div class="opening-stage opening-intro" data-act="2">
+<div class="opening-intro-copy">
+<h2 class="opening-intro-line font-display text-4xl sm:text-5xl text-zinc-950 uppercase leading-[0.95]" data-recap-headline>
+${escapeHtml(acts[2].headline)} <span data-bind="year"></span> ${escapeHtml(acts[2].headlineEnd)}
+</h2>
+<div class="opening-intro-line bg-zinc-950/90 backdrop-blur-md border border-white/20 rounded-3xl p-4 shadow-2xl space-y-2" data-recap-prompt aria-hidden="true" style="opacity: 0;">
 <div class="flex items-center justify-between">
 <div>
 <p class="text-sm text-white font-semibold">${escapeHtml(acts[2].skipPrompt)}</p>
 </div>
 <div class="w-11 h-11 rounded-full bg-[#F5E614] text-black flex items-center justify-center font-black text-xl">
-              🎣
-            </div>
+🎣
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -104,7 +105,7 @@ export const TEMPLATES = {
 <circle cx="100" cy="100" r="34" stroke="currentColor" stroke-width="6"></circle>
 </svg>
 <svg class="absolute -left-8 bottom-24 w-80 h-44 text-sky-300/10 pointer-events-none" fill="currentColor" viewbox="0 0 320 160">
-<path d="M245 80C215 35 150 20 85 45L20 15L42 80L20 145L85 115C150 140 215 125 245 80ZM275 80L315 50V110L275 80Z"></path>
+<path d="M245 80C215 35 150 20 85 45L20 15L42 80L20 145L85 115C150 140 215 125 245 80Z"></path>
 </svg>
 <div class="relative z-10 mt-2">
 <span class="anim-up inline-block px-3 py-1 rounded-full bg-[#F5E614] text-zinc-950 text-xs font-black uppercase tracking-widest">
@@ -304,7 +305,7 @@ ${copy.timestamp || copy.status ? `<div class="flex justify-between text-[10px] 
 <div class="absolute top-0 inset-x-0 h-44 wrapped-stripe opacity-60 pointer-events-none"></div>
 <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-white/15 blur-3xl pointer-events-none"></div>
 <svg class="absolute -right-14 bottom-16 w-72 h-72 text-black/15 float-slow pointer-events-none" fill="currentColor" viewbox="0 0 200 200">
-<path d="M160 100c-18-32-62-42-110-25L15 55l12 45-12 45 35-20c48 17 92 7 110-25zm20 0l20-22v44l-20-22z"></path>
+<path d="M160 100c-18-32-62-42-110-25L15 55l12 45-12 45 35-20c48 17 92 7 110-25z"></path>
 </svg>
 <div class="relative z-10 my-auto">
 <p class="anim-up inline-block px-3 py-1 rounded-full bg-black text-[#FF8500] text-xs font-black uppercase tracking-widest">
