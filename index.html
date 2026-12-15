@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,600&amp;family=Instrument+Serif:ital@0;1&amp;family=Outfit:wght@500;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="./css/wrapped.css" rel="stylesheet"/>
+<link href="./css/wrapped.css?v=intro-fade-3" rel="stylesheet"/>
 <link href="./css/utilities.css" rel="stylesheet"/>
 </head>
 <body>
@@ -51,8 +51,12 @@
 <span class="eq-bar"></span>
 <span class="eq-bar"></span>
 </div>
-<button class="w-5 h-5 flex items-center justify-center text-xs transition hover:scale-110 shrink-0" id="musicBtn" title="Mute / Unmute Background Music" type="button">
-<span id="musicIcon">🎵</span>
+<button aria-label="Mute background music" class="w-5 h-5 flex items-center justify-center text-xs transition hover:scale-110 shrink-0" id="musicBtn" title="Mute background music" type="button">
+<span id="musicIcon"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M11 5L6 9H3v6h3l5 4V5Z"></path>
+<g id="musicSoundWaves"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"></path></g>
+<g class="hidden" id="musicMuteCross"><path d="m16 9 6 6m0-6-6 6"></path></g>
+</svg></span>
 </button>
 <input class="volume-slider w-12 sm:w-14" id="volumeSlider" max="100" min="0" title="Music Volume" type="range" value="45"/>
 </div>
@@ -90,4 +94,4 @@
 </div>
 </div>
 <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-white text-black px-4 py-2.5 rounded-full font-extrabold text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300" id="toastMsg"></div>
-<script src="./js/main.js" type="module"></script></body></html>
+<script src="./js/main.js?v=intro-boundary-2" type="module"></script></body></html>

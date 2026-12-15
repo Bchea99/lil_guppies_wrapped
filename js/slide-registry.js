@@ -1,4 +1,4 @@
-import { TEMPLATES } from './slide-templates.js';
+import { TEMPLATES } from './slide-templates.js?v=intro-fade-3';
 
 const ACT_STARTS = [0, 33, 67, 100];
 const openings = new WeakMap();
@@ -16,6 +16,30 @@ function tickOpening(element, progress, data) {
   const state = openings.get(element);
   const pct = Math.min(100, Math.max(0, progress));
   const active = pct < ACT_STARTS[1] ? 0 : pct < ACT_STARTS[2] ? 1 : 2;
+
+  const introProgress = Math.min(1, pct / ACT_STARTS[1]);
+  const headlineOpacity = Math.max(0, Math.min(1, (0.52 - introProgress) / 0.18));
+  const setupOpacity = Math.max(0, Math.min(1, (introProgress - 0.48) / 0.18));
+  state.headline.style.opacity = headlineOpacity;
+  state.setup.style.opacity = setupOpacity;
+  state.headline.setAttribute('aria-hidden', headlineOpacity === 0 ? 'true' : 'false');
+  state.setup.setAttribute('aria-hidden', setupOpacity === 0 ? 'true' : 'false');
+
+  const learningProgress = Math.max(0, Math.min(1, (pct - ACT_STARTS[1]) / (ACT_STARTS[2] - ACT_STARTS[1])));
+  const learningHeadlineOpacity = Math.max(0, Math.min(1, (0.52 - learningProgress) / 0.18));
+  const learningQuoteOpacity = Math.max(0, Math.min(1, (learningProgress - 0.48) / 0.18));
+  state.learningHeadline.style.opacity = learningHeadlineOpacity;
+  state.learningQuote.style.opacity = learningQuoteOpacity;
+  state.learningHeadline.setAttribute('aria-hidden', learningHeadlineOpacity === 0 ? 'true' : 'false');
+  state.learningQuote.setAttribute('aria-hidden', learningQuoteOpacity === 0 ? 'true' : 'false');
+
+  const recapProgress = Math.max(0, Math.min(1, (pct - ACT_STARTS[2]) / (ACT_STARTS[3] - ACT_STARTS[2])));
+  const recapHeadlineOpacity = Math.max(0, Math.min(1, (0.52 - recapProgress) / 0.18));
+  const recapPromptOpacity = Math.max(0, Math.min(1, (recapProgress - 0.48) / 0.18));
+  state.recapHeadline.style.opacity = recapHeadlineOpacity;
+  state.recapPrompt.style.opacity = recapPromptOpacity;
+  state.recapHeadline.setAttribute('aria-hidden', recapHeadlineOpacity === 0 ? 'true' : 'false');
+  state.recapPrompt.setAttribute('aria-hidden', recapPromptOpacity === 0 ? 'true' : 'false');
 
   state.bars.forEach((bar, index) => {
     const start = ACT_STARTS[index];
@@ -60,6 +84,12 @@ const LIFECYCLES = {
         acts: [...element.querySelectorAll('[data-act]')],
         bars: ACT_STARTS.slice(0, -1).map((_, index) => element.querySelector('#actBar' + index)),
         timer: element.querySelector('#actFlowTimer'),
+        headline: element.querySelector('[data-intro-headline]'),
+        setup: element.querySelector('[data-intro-setup]'),
+        learningHeadline: element.querySelector('[data-learning-headline]'),
+        learningQuote: element.querySelector('[data-learning-quote]'),
+        recapHeadline: element.querySelector('[data-recap-headline]'),
+        recapPrompt: element.querySelector('[data-recap-prompt]'),
       });
       tickOpening(element, 0, data);
     },
